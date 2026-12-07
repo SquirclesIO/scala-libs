@@ -12,7 +12,7 @@ import Dependencies.{
 import org.typelevel.sbt.tpolecat.DevMode
 
 ThisBuild / organization := "io.squircles"
-ThisBuild / scalaVersion := "3.3.7"
+ThisBuild / scalaVersion := "3.9.0"
 ThisBuild / version := sys.env.get("VERSION").getOrElse("0.0.1-SNAPSHOT")
 ThisBuild / semanticdbEnabled := true // required for scalafix
 

@@ -10,8 +10,6 @@ import org.testcontainers.utility.DockerImageName
 import zio.test.Live
 import zio.{Random, UIO, ULayer, ZIO, ZLayer}
 
-import scala.util.chaining.scalaUtilChainingOps
-
 trait DbAdmin {
     def createDatabase: UIO[DbConfig]
 }
@@ -92,10 +90,8 @@ trait Postgres {
 
     extension (self: Seq[String])
         private def takeUntilInclusive(predicate: String => Boolean): Seq[String] =
-            self.span(input => !predicate(input)).pipe {
-                case (first, Nil)       => first
-                case (first, head :: _) => first.appended(head)
-            }
+            val (first, rest) = self.span(input => !predicate(input))
+            first ++ rest.headOption
 
     def transactor(using upTo: UpTo): ZLayer[DbAdmin, Nothing, Transactor] =
         ZLayer {
