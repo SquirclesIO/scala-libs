@@ -7,9 +7,9 @@ object Dependencies {
     }
 
     val circeVersion = "0.14.15"
-    val ironVersion = "3.3.0"
-    val zioJsonVersion = "0.7.14"
-    val zioVersion = "2.1.24"
+    val ironVersion = "3.4.1"
+    val zioJsonVersion = "1.1.3"
+    val zioVersion = "2.1.27"
     val doobieVersion = "1.0.0-RC11"
 
     val zioDependencies = Seq(

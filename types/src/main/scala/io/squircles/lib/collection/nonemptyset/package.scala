@@ -6,10 +6,10 @@ import zio.prelude.NonEmptySet
 package object nonemptyset {
     type NES[A] = NonEmptySet[A]
 
-    def nes[A](x: A, xs: A*): NonEmptySet[A] = NonEmptySet(x, xs: _*)
+    def nes[A](x: A, xs: A*): NonEmptySet[A] = NonEmptySet(x, xs*)
 
     implicit class FromSeq_NESOps[A](xs: Seq[A]) {
-        def toNES: Option[NonEmptySet[A]] = xs.headOption.map { h => nes[A](h, xs.tail: _*) }
+        def toNES: Option[NonEmptySet[A]] = xs.headOption.map { h => nes[A](h, xs.tail*) }
     }
 
     implicit class FromNEL_NESOps[A](xs: NEL[A]) {
